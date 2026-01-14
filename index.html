@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Günaydın ☀️🐼</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Lottie -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  <style>
+    :root {
+      --theme: #ff9a00;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, var(--theme), #fff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      animation: fade 1s ease;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--theme);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .output {
+      margin-top: 15px;
+      font-size: 16px;
+      animation: pop 0.6s ease;
+    }
+
+    .share {
+      background: #25D366;
+    }
+
+    audio {
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Panda Lottie -->
+  <lottie-player 
+    src="https://assets10.lottiefiles.com/packages/lf20_2ks3pjua.json"
+    background="transparent"
+    speed="1"
+    style="width: 180px; height: 180px; margin:auto"
+    loop autoplay>
+  </lottie-player>
+
+  <h1>Günaydın ☀️</h1>
+  <p>Sevdiklerine panda gibi gülümse 🐼</p>
+
+  <input id="name" placeholder="Adın">
+  <textarea id="note" rows="3" placeholder="Günaydın mesajın"></textarea>
+
+  <!-- Tema -->
+  <select id="theme" onchange="changeTheme()">
+    <option value="#ff9a00">☀️ Turuncu</option>
+    <option value="#ff5f6d">🌸 Pembe</option>
+    <option value="#6a11cb">💜 Mor</option>
+    <option value="#00c6ff">💙 Mavi</option>
+    <option value="#2ecc71">💚 Yeşil</option>
+  </select>
+
+  <button onclick="createMessage()">Mesajı Oluştur</button>
+
+  <div class="output" id="output"></div>
+
+  <!-- Müzik -->
+  <audio controls loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+  </audio>
+
+  <button class="share" onclick="shareWhatsApp()">📤 WhatsApp’ta Paylaş</button>
+
+</div>
+
+<script>
+  function changeTheme() {
+    const color = document.getElementById("theme").value;
+    document.documentElement.style.setProperty('--theme', color);
+  }
+
+  function createMessage() {
+    const name = document.getElementById("name").value;
+    const note = document.getElementById("note").value;
+    const theme = document.getElementById("theme").value;
+
+    if (!name || !note) {
+      alert("Ad ve mesaj gerekli 😊");
+      return;
+    }
+
+    const url = `${location.origin}${location.pathname}?name=${encodeURIComponent(name)}&note=${encodeURIComponent(note)}&theme=${encodeURIComponent(theme)}`;
+    document.getElementById("output").innerHTML =
+      `🌞 <strong>${name}</strong> diyor ki:<br>"${note}"<br><br>
+      🔗 <small>${url}</small>`;
+  }
+
+  function shareWhatsApp() {
+    const text = document.getElementById("output").innerText;
+    const link = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(link, "_blank");
+  }
+
+  // Linkten gelen mesaj
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("name")) {
+    document.getElementById("name").value = params.get("name");
+    document.getElementById("note").value = params.get("note");
+    document.getElementById("theme").value = params.get("theme");
+    changeTheme();
+    createMessage();
+  }
+</script>
+
+</body>
+</html>
